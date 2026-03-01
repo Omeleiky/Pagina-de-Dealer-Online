@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GarageOnline - Venta de vehículos de alta gama">
+    <title>GarageOnline | Tienda de Vehículos</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero-section">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="fas fa-car me-2"></i>GarageOnline
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#vehiculos">Vehículos</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <input type="text" id="searchInput" class="form-control me-3" placeholder="Buscar marca o modelo...">
+                        <button class="btn btn-outline-light position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="hero-overlay d-flex align-items-center justify-content-center text-white text-center">
+            <div>
+                <h1 class="display-3 fw-bold">Encuentra el auto de tus sueños</h1>
+                <p class="lead">Calidad, confianza y velocidad en un solo lugar.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5 pt-4">
+        <section id="inicio" class="text-center mb-5">
+            <h2 class="mb-3">Bienvenidos a la Revolución Automotriz</h2>
+            <p class="text-muted">Explora nuestro catálogo dinámico actualizado en tiempo real.</p>
+        </section>
+
+        <section id="vehiculos">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Nuestros Vehículos</h3>
+                <div id="loadingSpinner" class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+            <div class="row g-4" id="productsContainer"></div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 GarageOnline. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailTitle">Detalles del Vehículo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="detailImg" src="" class="img-fluid rounded mb-3 w-100" style="max-height: 400px; object-fit: cover;" alt="Vehículo">
+                    <div id="detailContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btnDetailAdd" class="btn btn-primary w-100">Añadir al carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="quantityModal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Cantidad</h5></div>
+                <div class="modal-body">
+                    <input type="number" id="quantityInput" class="form-control" value="1" min="1">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="addToCartBtn" class="btn btn-primary">Añadir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart me-2"></i>Tu Carrito</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cartItems">
+                    </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <h5 class="fw-bold">Total: $<span id="cartTotal">0.00</span></h5>
+                    <div>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Seguir viendo</button>
+                        <button id="checkoutBtn" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#paymentModal">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Finalizar Compra</h5></div>
+                <div class="modal-body">
+                    <form id="paymentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" id="payName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Número de Tarjeta</label>
+                            <input type="text" class="form-control" placeholder="XXXX XXXX XXXX XXXX" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="processPaymentBtn" class="btn btn-primary">Procesar Pago y Factura</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

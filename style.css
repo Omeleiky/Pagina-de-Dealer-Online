@@ -1,0 +1,76 @@
+:root {
+    --primary-color: #0d6efd;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Header con Imagen de Fondo */
+.hero-section {
+    position: relative;
+    height: 50vh; /* Altura 50% */
+    background-image: url('https://t4.ftcdn.net/jpg/02/82/00/75/360_F_282007508_wdCUP7hUMNK1Cuzj7XmOcFmzyzJ0Nnp9.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    height: 100%;
+}
+
+.navbar {
+    transition: background 0.3s ease;
+}
+
+/* Tarjetas de Producto */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 12px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-title {
+    height: 3rem;
+    overflow: hidden;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.card-text-short {
+    height: 1.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Animación Carrito */
+#cartCount {
+    transition: transform 0.2s ease;
+}
+
+.pulse {
+    transform: scale(1.3);
+}
+
+/* Estilos de tabla en carrito */
+.cart-item-img {
+    width: 60px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
